@@ -1,0 +1,8 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🔍 Running lint-staged..."
+pnpm lint-staged || exit 1
+
+echo "🔐 Running gitleaks..."
+pnpm gitleaks protect --staged || exit 1
